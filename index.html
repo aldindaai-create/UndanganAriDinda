@@ -3,7 +3,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#211c18">
 
 <title>Wedding Invitation | Ari & Dinda</title>
@@ -13,6 +13,12 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -70,11 +76,13 @@ body {
   touch-action: manipulation;
 }
 
-/* CANVA */
+/* CANVA WEBSITE */
 #canvaSection {
   display: none;
   width: 100%;
+  min-height: 100vh;
   background: #fff;
+  overflow: visible;
 }
 
 #canva {
@@ -84,6 +92,14 @@ body {
   height: 100dvh;
   border: none;
   background: #fff;
+}
+
+@media (max-width: 600px) {
+  #canva {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
 }
 
 /* MUSIC BUTTON */
@@ -101,6 +117,7 @@ body {
   font-size: 22px;
   cursor: pointer;
   display: none;
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
 }
 
 #musicBtn.playing {
@@ -114,11 +131,13 @@ body {
 /* GUESTBOOK */
 #guestbook {
   display: none;
+  width: 100%;
   background: #f5f0e8;
   padding: 55px 20px 70px;
 }
 
 .container {
+  width: 100%;
   max-width: 600px;
   margin: auto;
 }
@@ -220,6 +239,17 @@ textarea {
   font-size: 13px;
   padding: 20px;
 }
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #guestbook {
+    padding: 45px 18px 60px;
+  }
+
+  .heading h2 {
+    font-size: 23px;
+  }
+}
 </style>
 </head>
 
@@ -241,11 +271,12 @@ textarea {
     id="canva"
     title="Wedding Invitation Ari and Dinda"
     src="about:blank"
-    allow="autoplay">
+    allow="autoplay; fullscreen"
+    allowfullscreen>
   </iframe>
 </section>
 
-<!-- MP3 -->
+<!-- MUSIC -->
 <audio id="music" loop preload="auto">
   <source src="musik.mp3" type="audio/mpeg">
 </audio>
@@ -302,9 +333,9 @@ textarea {
 
 <script>
 
-/* CANVA URL */
+/* CANVA WEBSITE URL */
 const CANVA_URL =
-"https://www.canva.com/design/DAHcjzi2UUU/33j4XE5Fuy2-H8UZ5kinpw/view?embed";
+"https://hare-wsf6xf.my.canva.site/ari-dinda-halal-boss";
 
 /* GOOGLE APPS SCRIPT URL */
 const GUESTBOOK_API =
@@ -329,6 +360,8 @@ openBtn.addEventListener("click", async function() {
 
   guestbook.style.display = "block";
   musicBtn.style.display = "block";
+
+  window.scrollTo(0, 0);
 
   try {
     await music.play();
@@ -369,23 +402,22 @@ const sendBtn = document.getElementById("sendBtn");
 /* LOAD APPROVED MESSAGES */
 function loadMessages() {
 
-  if (GUESTBOOK_API.startsWith("MASUKKAN_")) {
-    messages.innerHTML =
-      '<div class="empty">Buku tamu sedang dipersiapkan.</div>';
-    return;
-  }
-
-  const callbackName = "guestbookCallback";
+  const callbackName =
+    "guestbookCallback_" + Date.now();
 
   window[callbackName] = function(data) {
 
     messages.replaceChildren();
 
-    if (!data || !Array.isArray(data.messages) ||
+    if (!data ||
+        !Array.isArray(data.messages) ||
         data.messages.length === 0) {
+
       messages.innerHTML =
         '<div class="empty">Belum ada ucapan yang disetujui.</div>';
+
     } else {
+
       data.messages.forEach(item => {
 
         const card = document.createElement("div");
@@ -401,23 +433,31 @@ function loadMessages() {
         messages.appendChild(card);
 
       });
+
     }
 
     delete window[callbackName];
-    script.remove();
+
+    if (script.parentNode) {
+      script.remove();
+    }
   };
 
   const script = document.createElement("script");
 
   script.src =
     GUESTBOOK_API +
-    "?action=list&callback=" + callbackName;
+    "?action=list&callback=" +
+    callbackName;
 
   script.onerror = function() {
+
     statusText.textContent =
       "Ucapan belum dapat dimuat. Silakan coba kembali.";
+
     script.remove();
     delete window[callbackName];
+
   };
 
   document.body.appendChild(script);
@@ -427,12 +467,6 @@ function loadMessages() {
 form.addEventListener("submit", async function(event) {
 
   event.preventDefault();
-
-  if (GUESTBOOK_API.startsWith("MASUKKAN_")) {
-    statusText.textContent =
-      "Buku tamu belum terhubung ke database.";
-    return;
-  }
 
   const name =
     document.getElementById("guestName").value.trim();
@@ -476,9 +510,6 @@ form.addEventListener("submit", async function(event) {
   }
 
 });
-
-/* INITIAL STATE */
-document.getElementById("guestbook").style.display = "none";
 
 </script>
 
