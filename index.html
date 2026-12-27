@@ -3,8 +3,8 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#211c18">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
 
 <title>Wedding Invitation | Ari & Dinda</title>
 
@@ -15,15 +15,17 @@
   padding: 0;
 }
 
-html, body {
+html {
   width: 100%;
-  min-height: 100%;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: #211c18;
-  color: #453b30;
+  width: 100%;
+  overflow-x: hidden;
+  background: #000;
+  color: #e8dcc5;
   font-family: Georgia, serif;
 }
 
@@ -67,7 +69,7 @@ body {
 
 #openBtn {
   border: 1px solid #d6b878;
-  background: rgba(0,0,0,.15);
+  background: rgba(0,0,0,.25);
   color: #f1dfbd;
   padding: 15px 32px;
   font-size: 12px;
@@ -76,13 +78,13 @@ body {
   touch-action: manipulation;
 }
 
-/* CANVA WEBSITE */
+/* CANVA */
 #canvaSection {
   display: none;
   width: 100%;
-  min-height: 100vh;
-  background: #fff;
-  overflow: visible;
+  max-width: 100%;
+  background: #000;
+  overflow: hidden;
 }
 
 #canva {
@@ -90,16 +92,9 @@ body {
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  border: none;
+  min-height: 650px;
+  border: 0;
   background: #fff;
-}
-
-@media (max-width: 600px) {
-  #canva {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-  }
 }
 
 /* MUSIC BUTTON */
@@ -117,7 +112,7 @@ body {
   font-size: 22px;
   cursor: pointer;
   display: none;
-  box-shadow: 0 3px 12px rgba(0,0,0,.2);
+  box-shadow: 0 3px 12px rgba(0,0,0,.3);
 }
 
 #musicBtn.playing {
@@ -128,65 +123,81 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* GUESTBOOK */
+/* GUESTBOOK - BLACK THEME */
 #guestbook {
   display: none;
   width: 100%;
-  background: #f5f0e8;
-  padding: 55px 20px 70px;
+  background: #000000;
+  color: #e8dcc5;
+  padding: 65px 20px 80px;
+  border-top: 1px solid #8d744b;
 }
 
 .container {
-  width: 100%;
   max-width: 600px;
+  width: 100%;
   margin: auto;
 }
 
 .heading {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 35px;
 }
 
 .heading h2 {
+  color: #dfc99f;
   font-size: 25px;
   font-weight: normal;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
 }
 
 .heading p {
   font-size: 13px;
-  color: #8b8072;
-  line-height: 1.7;
+  color: #b7aa96;
+  line-height: 1.8;
 }
 
 form {
   display: grid;
-  gap: 13px;
+  gap: 14px;
 }
 
 input, textarea {
   width: 100%;
-  padding: 15px;
-  border: 1px solid #ded3c4;
-  background: white;
+  padding: 16px;
+  border: 1px solid #756344;
+  background: #111111;
+  color: #f1dfbd;
   font-family: Georgia, serif;
   font-size: 14px;
-  border-radius: 3px;
+  border-radius: 2px;
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #958875;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #d6b878;
 }
 
 textarea {
-  min-height: 110px;
+  min-height: 120px;
   resize: vertical;
 }
 
 #sendBtn {
-  padding: 15px;
-  border: none;
+  padding: 16px;
+  border: 1px solid #c5a66c;
   background: #a58a5e;
-  color: white;
+  color: #fff;
   letter-spacing: 2px;
   cursor: pointer;
+  font-family: Georgia, serif;
 }
 
 #sendBtn:disabled {
@@ -196,58 +207,77 @@ textarea {
 
 #status {
   text-align: center;
+  color: #d6c29e;
   font-size: 13px;
-  line-height: 1.6;
-  margin-top: 15px;
+  line-height: 1.7;
+  margin-top: 18px;
 }
 
 .messages-title {
   text-align: center;
+  color: #dfc99f;
   font-size: 17px;
   font-weight: normal;
-  letter-spacing: 1px;
-  margin: 40px 0 20px;
+  letter-spacing: 2px;
+  margin: 45px 0 22px;
 }
 
 #messages {
   display: grid;
-  gap: 12px;
+  gap: 13px;
 }
 
 .message {
-  background: white;
-  border: 1px solid #e8dfd2;
-  padding: 18px;
-  border-radius: 4px;
+  background: #111111;
+  border: 1px solid #51452f;
+  padding: 20px;
+  border-radius: 2px;
 }
 
 .message strong {
+  color: #dfc99f;
   font-size: 14px;
+  font-weight: normal;
+  letter-spacing: .5px;
 }
 
 .message p {
-  margin-top: 9px;
+  color: #e8e0d2;
+  margin-top: 10px;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 
 .empty {
   text-align: center;
-  color: #8b8072;
+  color: #a99b84;
   font-size: 13px;
-  padding: 20px;
+  padding: 25px 15px;
 }
 
 /* MOBILE */
 @media (max-width: 600px) {
+  #canva {
+    width: 100%;
+    height: 100dvh;
+    min-height: 600px;
+  }
+
   #guestbook {
-    padding: 45px 18px 60px;
+    padding: 55px 20px 70px;
   }
 
   .heading h2 {
-    font-size: 23px;
+    font-size: 22px;
+  }
+
+  #musicBtn {
+    width: 45px;
+    height: 45px;
+    bottom: 16px;
+    right: 15px;
   }
 }
 </style>
@@ -277,7 +307,7 @@ textarea {
 </section>
 
 <!-- MUSIC -->
-<audio id="music" loop preload="auto">
+<audio id="music" loop preload="auto" playsinline>
   <source src="musik.mp3" type="audio/mpeg">
 </audio>
 
@@ -292,7 +322,7 @@ textarea {
     <div class="heading">
       <h2>WEDDING WISHES</h2>
       <p>
-        Doa dan ucapan terbaik untuk
+        Doa dan ucapan terbaik untuk<br>
         Ari & Dinda
       </p>
     </div>
@@ -333,11 +363,11 @@ textarea {
 
 <script>
 
-/* CANVA WEBSITE URL */
+/* CANVA URL - TETAP MENGGUNAKAN URL LAMA */
 const CANVA_URL =
 "https://www.canva.com/design/DAHcjzi2UUU/33j4XE5Fuy2-H8UZ5kinpw/view?embed";
 
-/* GOOGLE APPS SCRIPT URL */
+/* GOOGLE APPS SCRIPT */
 const GUESTBOOK_API =
 "https://script.google.com/macros/s/AKfycbxfCQ0qGLTMNN4gkqcibY_c1egmBYdu6KOfjpRJwjsp4NHeB0dw4fK35ZduQeB5SDqp/exec";
 
@@ -353,6 +383,9 @@ const guestbook = document.getElementById("guestbook");
 /* OPEN INVITATION */
 openBtn.addEventListener("click", async function() {
 
+  /* MULAI MUSIK LANGSUNG SAAT KLIK */
+  const musicPromise = music.play();
+
   cover.style.display = "none";
 
   canvaSection.style.display = "block";
@@ -364,9 +397,14 @@ openBtn.addEventListener("click", async function() {
   window.scrollTo(0, 0);
 
   try {
-    await music.play();
+    await musicPromise;
     musicBtn.classList.add("playing");
+    musicBtn.innerHTML = "♫";
   } catch (error) {
+    musicBtn.classList.remove("playing");
+    musicBtn.innerHTML = "♪";
+    statusText.textContent =
+      "Musik belum dapat diputar. Periksa file musik.mp3.";
     console.log("Musik gagal diputar:", error);
   }
 
@@ -383,6 +421,8 @@ musicBtn.addEventListener("click", async function() {
       musicBtn.classList.add("playing");
       musicBtn.innerHTML = "♫";
     } catch (error) {
+      statusText.textContent =
+        "Musik belum dapat diputar. Periksa file musik.mp3.";
       console.log(error);
     }
   } else {
@@ -409,8 +449,7 @@ function loadMessages() {
 
     messages.replaceChildren();
 
-    if (!data ||
-        !Array.isArray(data.messages) ||
+    if (!data || !Array.isArray(data.messages) ||
         data.messages.length === 0) {
 
       messages.innerHTML =
@@ -437,27 +476,21 @@ function loadMessages() {
     }
 
     delete window[callbackName];
-
-    if (script.parentNode) {
-      script.remove();
-    }
+    script.remove();
   };
 
   const script = document.createElement("script");
 
   script.src =
     GUESTBOOK_API +
-    "?action=list&callback=" +
-    callbackName;
+    "?action=list&callback=" + callbackName;
 
   script.onerror = function() {
-
-    statusText.textContent =
-      "Ucapan belum dapat dimuat. Silakan coba kembali.";
+    messages.innerHTML =
+      '<div class="empty">Ucapan belum dapat dimuat. Silakan coba kembali.</div>';
 
     script.remove();
     delete window[callbackName];
-
   };
 
   document.body.appendChild(script);
