@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211c18">
+
+<title>Wedding Invitation | Ari & Dinda</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #211c18;
+  color: #453b30;
+  font-family: Georgia, serif;
+}
+
+/* COVER */
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #211c18 url("cover.jpg") center center / cover no-repeat;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 45px 20px;
+  cursor: pointer;
+}
+
+#cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 35%,
+    rgba(0,0,0,.72)
+  );
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  color: #f1dfbd;
+  text-align: center;
+  width: 100%;
+}
+
+.cover-content p {
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+#openBtn {
+  border: 1px solid #d6b878;
+  background: rgba(0,0,0,.15);
+  color: #f1dfbd;
+  padding: 15px 32px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* CANVA */
+#canvaSection {
+  display: none;
+  width: 100%;
+  background: #fff;
+}
+
+#canva {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  border: none;
+  background: #fff;
+}
+
+/* MUSIC BUTTON */
+#musicBtn {
+  position: fixed;
+  z-index: 900;
+  bottom: 20px;
+  right: 18px;
+  height: 48px;
+  width: 48px;
+  border: 1px solid #dfc99f;
+  border-radius: 50%;
+  background: #a58a5e;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  display: none;
+}
+
+#musicBtn.playing {
+  animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* GUESTBOOK */
+#guestbook {
+  display: none;
+  background: #f5f0e8;
+  padding: 55px 20px 70px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.heading h2 {
+  font-size: 25px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.heading p {
+  font-size: 13px;
+  color: #8b8072;
+  line-height: 1.7;
+}
+
+form {
+  display: grid;
+  gap: 13px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ded3c4;
+  background: white;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  border-radius: 3px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#sendBtn {
+  padding: 15px;
+  border: none;
+  background: #a58a5e;
+  color: white;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+#sendBtn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#status {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+.messages-title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  margin: 40px 0 20px;
+}
+
+#messages {
+  display: grid;
+  gap: 12px;
+}
+
+.message {
+  background: white;
+  border: 1px solid #e8dfd2;
+  padding: 18px;
+  border-radius: 4px;
+}
+
+.message strong {
+  font-size: 14px;
+}
+
+.message p {
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.empty {
+  text-align: center;
+  color: #8b8072;
+  font-size: 13px;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-content">
+    <p>THE WEDDING OF</p>
+    <button id="openBtn" type="button">
+      OPEN INVITATION
+    </button>
+  </div>
+</section>
+
+<!-- CANVA WEBSITE -->
+<section id="canvaSection">
+  <iframe
+    id="canva"
+    title="Wedding Invitation Ari and Dinda"
+    src="about:blank"
+    allow="autoplay">
+  </iframe>
+</section>
+
+<!-- MP3 -->
+<audio id="music" loop preload="auto">
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" type="button" aria-label="Musik">
+  ♫
+</button>
+
+<!-- GUESTBOOK -->
+<section id="guestbook">
+  <div class="container">
+
+    <div class="heading">
+      <h2>WEDDING WISHES</h2>
+      <p>
+        Doa dan ucapan terbaik untuk
+        Ari & Dinda
+      </p>
+    </div>
+
+    <form id="wishForm">
+
+      <input
+        type="text"
+        id="guestName"
+        placeholder="Nama Anda"
+        maxlength="60"
+        required>
+
+      <textarea
+        id="guestMessage"
+        placeholder="Tuliskan ucapan dan doa..."
+        maxlength="1000"
+        required></textarea>
+
+      <button id="sendBtn" type="submit">
+        KIRIM UCAPAN
+      </button>
+
+    </form>
+
+    <div id="status" aria-live="polite"></div>
+
+    <h3 class="messages-title">
+      UCAPAN DAN DOA
+    </h3>
+
+    <div id="messages">
+      <div class="empty">Memuat ucapan...</div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+
+/* CANVA URL */
+const CANVA_URL =
+"https://www.canva.com/design/DAHcjzi2UUU/33j4XE5Fuy2-H8UZ5kinpw/view?embed";
+
+/* GOOGLE APPS SCRIPT URL */
+const GUESTBOOK_API =
+"https://script.google.com/macros/s/AKfycbxfCQ0qGLTMNN4gkqcibY_c1egmBYdu6KOfjpRJwjsp4NHeB0dw4fK35ZduQeB5SDqp/exec";
+
+/* ELEMENTS */
+const cover = document.getElementById("cover");
+const openBtn = document.getElementById("openBtn");
+const canvaSection = document.getElementById("canvaSection");
+const canva = document.getElementById("canva");
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const guestbook = document.getElementById("guestbook");
+
+/* OPEN INVITATION */
+openBtn.addEventListener("click", async function() {
+
+  cover.style.display = "none";
+
+  canvaSection.style.display = "block";
+  canva.src = CANVA_URL;
+
+  guestbook.style.display = "block";
+  musicBtn.style.display = "block";
+
+  try {
+    await music.play();
+    musicBtn.classList.add("playing");
+  } catch (error) {
+    console.log("Musik gagal diputar:", error);
+  }
+
+  loadMessages();
+
+});
+
+/* MUSIC CONTROL */
+musicBtn.addEventListener("click", async function() {
+
+  if (music.paused) {
+    try {
+      await music.play();
+      musicBtn.classList.add("playing");
+      musicBtn.innerHTML = "♫";
+    } catch (error) {
+      console.log(error);
+    }
+  } else {
+    music.pause();
+    musicBtn.classList.remove("playing");
+    musicBtn.innerHTML = "♪";
+  }
+
+});
+
+/* GUESTBOOK */
+const form = document.getElementById("wishForm");
+const statusText = document.getElementById("status");
+const messages = document.getElementById("messages");
+const sendBtn = document.getElementById("sendBtn");
+
+/* LOAD APPROVED MESSAGES */
+function loadMessages() {
+
+  if (GUESTBOOK_API.startsWith("MASUKKAN_")) {
+    messages.innerHTML =
+      '<div class="empty">Buku tamu sedang dipersiapkan.</div>';
+    return;
+  }
+
+  const callbackName = "guestbookCallback";
+
+  window[callbackName] = function(data) {
+
+    messages.replaceChildren();
+
+    if (!data || !Array.isArray(data.messages) ||
+        data.messages.length === 0) {
+      messages.innerHTML =
+        '<div class="empty">Belum ada ucapan yang disetujui.</div>';
+    } else {
+      data.messages.forEach(item => {
+
+        const card = document.createElement("div");
+        card.className = "message";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+
+        const text = document.createElement("p");
+        text.textContent = item.message;
+
+        card.append(name, text);
+        messages.appendChild(card);
+
+      });
+    }
+
+    delete window[callbackName];
+    script.remove();
+  };
+
+  const script = document.createElement("script");
+
+  script.src =
+    GUESTBOOK_API +
+    "?action=list&callback=" + callbackName;
+
+  script.onerror = function() {
+    statusText.textContent =
+      "Ucapan belum dapat dimuat. Silakan coba kembali.";
+    script.remove();
+    delete window[callbackName];
+  };
+
+  document.body.appendChild(script);
+}
+
+/* SUBMIT MESSAGE */
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  if (GUESTBOOK_API.startsWith("MASUKKAN_")) {
+    statusText.textContent =
+      "Buku tamu belum terhubung ke database.";
+    return;
+  }
+
+  const name =
+    document.getElementById("guestName").value.trim();
+
+  const message =
+    document.getElementById("guestMessage").value.trim();
+
+  if (!name || !message) return;
+
+  sendBtn.disabled = true;
+  statusText.textContent = "Mengirim ucapan...";
+
+  try {
+
+    await fetch(GUESTBOOK_API, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        name: name,
+        message: message
+      })
+    });
+
+    form.reset();
+
+    statusText.textContent =
+      "Terima kasih! Ucapan Anda masuk dan menunggu persetujuan.";
+
+  } catch(error) {
+
+    statusText.textContent =
+      "Pengiriman gagal. Silakan coba kembali.";
+
+  } finally {
+
+    sendBtn.disabled = false;
+
+  }
+
+});
+
+/* INITIAL STATE */
+document.getElementById("guestbook").style.display = "none";
+
+</script>
+
+</body>
+</html>
